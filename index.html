@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>真机 Demo 集 · VLA Demo Collection</title>
+<meta name="description" content="Vision-Language-Action 真机操作策略 demo 合集">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <p class="kicker">Vision-Language-Action · Real Robot</p>
+  <h1>真机 Demo 集<span class="en">VLA Demo Collection</span></h1>
+  <p class="lede">
+    在 <strong>SO-ARM101</strong> 真机上完成的 VLA 后训练与推理优化：π0.5 的
+    SFT → HG-DAgger → 在线强化学习（RL Token）链路与 Guided RTC 异步推理，
+    以及 SmolVLA 的多任务联合微调与 OOD 空间泛化。以下均为未经剪辑、未加速的实拍片段。
+  </p>
+</header>
+
+<main>
+  <section class="section" id="demos">
+    <div class="section-head">
+      <h2>Demo</h2>
+      <p class="section-note">共 <span id="demo-count">0</span> 段 · SO-ARM101 真机 · 原速播放 · 点击播放</p>
+    </div>
+    <div class="grid" id="demo-grid">
+      <noscript><p class="empty">此页面需要 JavaScript 才能加载视频列表。</p></noscript>
+    </div>
+  </section>
+
+  <!-- 可选区块：想展示硬件/推理配置时，删掉下面的注释标记即可
+  <section class="section" id="setup">
+    <h2>平台与配置</h2>
+    <dl class="spec">
+      <div><dt>机械臂</dt><dd>SO-101 · 6-DoF</dd></div>
+      <div><dt>夹爪</dt><dd>并联指 · 平行开合</dd></div>
+      <div><dt>观测</dt><dd>双视角 RGB · 640×480 @ 30 fps</dd></div>
+      <div><dt>策略</dt><dd>π0.5 · SmolVLA</dd></div>
+      <div><dt>控制</dt><dd>30 Hz 动作块执行</dd></div>
+      <div><dt>推理</dt><dd>单卡 24 GB</dd></div>
+    </dl>
+  </section>
+  -->
+
+  <section class="section" id="notes">
+    <h2>说明</h2>
+    <p class="prose">
+      以上均为真机闭环执行：<strong>相机输入 → 语言指令 → 动作序列 → 任务完成</strong>，
+      原速播放，未剪辑、未加速。前两条是同一任务的两个节点：SFT 后<strong>同步执行</strong>（63%）→
+      HG-DAgger + RL Token 在线强化学习后<strong>异步执行</strong>（约 90%），
+      同时体现训练侧的改进与推理链路的优化；后两条是 SmolVLA 在双任务指令跟随
+      （平均 87% / 指令遵循 100%）与 7 点稀疏目标位 OOD 空间泛化（78%）上的表现。
+    </p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Built as a static page — no framework, no CDN.</p>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lb-close" aria-label="关闭">✕</button>
+  <div class="lb-inner" id="lb-inner"></div>
+</div>
+
+<script src="assets/demos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
