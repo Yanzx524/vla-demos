@@ -159,7 +159,12 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px 24px; }
   margin-bottom: 10px;
 }
 
-.prose { max-width: 68ch; margin: 0; color: var(--ink-soft); }
+.prose {
+  max-width: 52em;
+  margin: 0;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
 .prose strong { color: var(--ink); font-weight: 600; }
 
 .prose + .note-small { margin-top: 12px; }
