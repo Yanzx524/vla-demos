@@ -49,7 +49,7 @@
     <p class="prose">
       以上均为真机闭环执行：<strong>相机输入 → 语言指令 → 动作序列 → 任务完成</strong>，
       原速播放，未剪辑、未加速。前两条是同一任务的两个节点：SFT 后<strong>同步执行</strong>（63%）→
-      HG-DAgger + RL Token 在线强化学习后<strong>异步执行</strong>（约 90%），
+      HG-DAgger + RL Token + Guided RTC 后<strong>异步执行</strong>（约 90%），
       同时体现训练侧的改进与推理链路的优化；后两条是 SmolVLA 在双任务指令跟随
       （平均 87% / 指令遵循 100%）与 7 点稀疏目标位 OOD 空间泛化（78%）上的表现。
     </p>

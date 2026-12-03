@@ -20,7 +20,7 @@ window.DEMOS = [
   },
   {
     src: "assets/videos/pi05-async-rtc.mp4",
-    title: "π0.5 · DAgger + RLT 后异步推理",
+    title: "π0.5 · DAgger + RLT + RTC",
     instruction: "把吸管插进杯子里",
     tag: "π0.5",
     desc: "Guided RTC 用上一动作块的残余前缀引导后续生成，异步执行抹平块间停顿；RL Token 在线强化学习后精细段更稳。",
