@@ -87,9 +87,10 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monosp
 }
 
 .lede {
-  max-width: 54ch;
+  max-width: none;
   margin: 22px 0 0;
   font-size: 17px;
+  line-height: 1.7;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
@@ -124,7 +125,7 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monosp
 }
 
 /* ---------- sections ---------- */
-main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px 24px; }
+main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px 80px; }
 
 .section { margin-top: 56px; }
 
@@ -160,8 +161,9 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px 24px; }
 }
 
 .prose {
-  max-width: 52em;
+  max-width: none;
   margin: 0;
+  line-height: 1.7;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
@@ -434,16 +436,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 24px 24px; }
 .lb-close:hover { background: rgba(255, 255, 255, .22); }
 
 /* ---------- footer ---------- */
-.foot {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 44px 24px 60px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.foot p { margin: 0; }
+/* 已移除页脚；底部留白由 main 的 padding-bottom 承担 */
 
 /* ---------- responsive ---------- */
 @media (max-width: 720px) {
